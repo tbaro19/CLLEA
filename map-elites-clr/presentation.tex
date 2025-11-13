@@ -1,0 +1,138 @@
+\documentclass[11pt]{beamer}
+\usetheme{Madrid}
+\usefonttheme{serif}
+
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage[T1]{fontenc}
+
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\tg}{tg}
+
+\setbeamertemplate{caption}[numbered]
+%SLIDE 1
+\author[PhD. Hoang Ngoc Luong]{Bao Huynh, Phat Phan, Thien Vu, Trung Ly \\\n+CS106 - Artificial Intelligence}
+\title{Deep Reinforcement Learning for Unsupervised Video Summarization with Diversity-Representativeness Reward}
+% Informe o seu email de contato no comando a seguir
+% Por exemplo, alcebiades.col@ufes.br
+\newcommand{\email}{email}
+%\setbeamercovered{transparent} 
+\setbeamertemplate{navigation symbols}{} 
+%\logo{} 
+\institute[]{University of Information Technology - VNUHCM} 
+\date{Summer, 2025} 
+\bibliographystyle{apalike}
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+    % Cột trái: tên giảng viên
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+      \usebeamerfont{author in head/foot}PhD. Ngoc Hoang Luong
+    \end{beamercolorbox}%
+    
+    % Cột giữa: tên môn học
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+      \usebeamerfont{title in head/foot}CS106 - Artificial Intelligence
+    \end{beamercolorbox}%
+    
+    % Cột phải: ngày tháng + số trang
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+      \usebeamerfont{date in head/foot}Summer, 2025 \hspace{1em}
+      \insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+%SLIDE 2
+\begin{frame}{Summary}
+\tableofcontents 
+\end{frame}
+
+
+\section{Introduction}
+
+%SLIDE 3
+\begin{frame}{Introduction}
+\centering
+\vspace{2em}
+\textbf{\LARGE 1. Introduction}
+\vspace{2em}
+\end{frame}
+
+% --- Project-specific placeholder slides ---
+\section{Project Overview}
+\begin{frame}{Project Overview}
+\begin{itemize}
+  \item Repository: map-elites-clr
+  \item Purpose: research code for contrastive / complementary-label learning and map-elites experiments
+  \item Key folders: `CLImage_Dataset`, `src`, `experiments`, `tests`
+\end{itemize}
+\end{frame}
+
+\section{Dataset}
+\begin{frame}{Dataset}
+\begin{itemize}
+  \item CLImage datasets are stored in `CLImage_Dataset/` and `data/climage/`
+  \item Includes clcifar, micro-ImageNet pickles and loaders in `cll_experiment/datasets.py`
+  \item Mention data cleaning rate and options (uniform, noisy-uniform, synthetic-noise)
+\end{itemize}
+\end{frame}
+
+\section{Methods}
+\begin{frame}{Methods}
+\begin{itemize}
+  \item Map-Elites based evolution and archive management (`src/map_elites`)
+  \item Models: CLR, neural networks in `src/models`
+  \item Weak supervision utilities in `src/weak_supervision`
+\end{itemize}
+\end{frame}
+
+\section{Experiments}
+\begin{frame}{Experiments}
+\begin{itemize}
+  \item Experiments and results stored under `experiments/results`
+  \item Scripts: `run.py`, `CLImage_Dataset/run_all_experiments.sh`
+\end{itemize}
+\end{frame}
+
+\section{Results}
+\begin{frame}{Results}
+\begin{itemize}
+  \item Add plots and tables here (use \verb|\includegraphics| for figures)
+  \item Example: include a results screenshot or a saved matplotlib figure: 
+  \begin{verbatim}\includegraphics[width=0.8\textwidth]{experiments/results/example.png}\end{verbatim}
+\end{itemize}
+\end{frame}
+
+\section{Conclusion}
+\begin{frame}{Conclusion}
+\begin{itemize}
+  \item Summary points
+  \item Future work: extend map-elites search, additional datasets, refactoring
+\end{itemize}
+\end{frame}
+
+\section{How to use this template}
+\begin{frame}{How to use this template}
+\begin{enumerate}
+  \item Edit the title, author, date and `\email` at the top of the file.
+  \item Replace placeholder frames with your content and figures.
+  \item Compile with pdflatex/xelatex (see README in project root).
+\end{enumerate}
+\end{frame}
+
+\end{document}

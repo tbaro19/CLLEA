@@ -1,0 +1,76 @@
+# Example configuration for MAP-Elites-Driven CLR
+
+data:
+  # Dataset options: clcifar10, clcifar20, clmicro_imagenet10, clmicro_imagenet20
+  dataset_name: "clcifar10"
+  data_dir: "data"
+  num_classes: 10  # 10 for CIFAR10/MicroImageNet10, 20 for CIFAR20/MicroImageNet20
+  image_size: 32  # 32 for CIFAR, 64 for MicroImageNet, or custom size
+  batch_size: 32
+  num_workers: 4
+  train_split: 0.9  # 90% train, 10% validation
+  val_split: 0.1
+  test_split: 0.0  # Test set loaded separately
+  augmentation: true
+
+model:
+  model_name: "resnet18"
+  pretrained: true
+  dropout_rate: 0.5
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"
+  scheduler: "cosine"
+  warmup_epochs: 5
+
+map_elites:
+  # Archive configuration
+  archive_dims: [10, 10]
+  behavior_descriptors: ["entropy", "consistency"]
+  
+  # Evolution settings
+  num_iterations: 100
+  initial_population: 50
+  mutation_rate: 0.1
+  mutation_strength: 0.2
+  
+  # Behavioral bounds
+  entropy_bounds: [0.0, 3.0]
+  consistency_bounds: [0.0, 1.0]
+  confidence_bounds: [0.0, 1.0]
+  
+  # Evaluation
+  evaluation_epochs: 3
+  elite_selection_k: 5
+  ensemble_method: "soft_voting"
+
+refinement:
+  policy_type: "hybrid"
+  confidence_threshold: 0.7
+  neighbor_k: 10
+  temperature: 1.0
+  mixup_alpha: 0.2
+  label_smoothing: 0.1
+  use_model_confidence: true
+  use_neighbor_consistency: true
+
+training:
+  num_epochs: 100
+  early_stopping_patience: 15
+  save_frequency: 10
+  eval_frequency: 5
+  device: "cuda"
+  seed: 42
+  use_mixed_precision: true
+  gradient_clip_norm: 1.0
+
+experiment:
+  experiment_name: "map_elites_clr_exp1"
+  output_dir: "experiments/results"
+  log_dir: "experiments/logs"
+  checkpoint_dir: "experiments/checkpoints"
+  use_wandb: false
+  wandb_project: "map-elites-clr"
+  wandb_entity: null
+  save_visualizations: true
+  verbose: 1
